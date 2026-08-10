@@ -1,52 +1,49 @@
-# FiveM Natives — plugin Flow Launcher
+# FiveM Natives — Flow Launcher plugin
+Instantly search FiveM/GTA V natives (name, namespace, hash,
+description keyword) directly from Flow Launcher, with their
+signature (parameters, return value) and description as
+published on https://docs.fivem.net/natives/
 
-Recherchez instantanément les natives FiveM/GTA V (nom, namespace, hash,
-mot-clé de description) directement depuis Flow Launcher, avec leur
-signature (paramètres, valeur de retour) et leur description telle que
-publiée sur https://docs.fivem.net/natives/
-
-Les données proviennent du fichier JSON officiel utilisé par le site
-(`https://runtime.fivem.net/doc/natives.json`), mis en cache localement
-pendant 7 jours puis rafraîchi automatiquement en arrière-plan.
+The data comes from the official JSON file used by the site
+(`https://runtime.fivem.net/doc/natives.json`), cached locally
+for 7 days and then automatically refreshed in the background.
 
 ## Installation
-
-1. Copiez le dossier `FlowLauncher.Plugin.FiveMNatives` dans :
+1. Copy the `FlowLauncher.Plugin.FiveMNatives` folder into:
    `%APPDATA%\FlowLauncher\Plugins\`
-2. Redémarrez Flow Launcher (clic droit sur l'icône dans la zone de
-   notification → **Redémarrer**, ou `Win+R` → rechercher "restart" dans
-   Flow Launcher lui-même).
+2. Restart Flow Launcher (right-click the icon in the notification
+   area → **Restart**, or `Win+R` → search for "restart" within
+   Flow Launcher itself).
 
-Le plugin n'a **aucune dépendance externe** : il n'utilise que la
-bibliothèque standard de Python (`json`, `urllib`, `ctypes`...), donc rien
-à installer via pip. Flow Launcher n'installe pas automatiquement le
-`requirements.txt` des plugins Python, ce plugin n'en a donc pas besoin.
-Seul un environnement Python doit être configuré dans Flow Launcher
-(Settings → Plugins → laissez Flow Launcher télécharger l'environnement
-Python embarqué si demandé).
+The plugin has **no external dependencies**: it only uses Python's
+standard library (`json`, `urllib`, `ctypes`, etc.), so there's nothing
+to install via pip. Flow Launcher does not automatically install a
+plugin's `requirements.txt`, so this plugin doesn't need one.
+Only a Python environment needs to be configured in Flow Launcher
+(Settings → Plugins → let Flow Launcher download the embedded Python
+environment if prompted).
 
-## Utilisation
+## Usage
+Type the keyword `fx` followed by your search:
 
-Tapez le mot-clé `fx` suivi de votre recherche :
+| Search                          | Result                                        |
+|----------------------------------|------------------------------------------------|
+| `fx get entity coords`           | Search by native name                          |
+| `fx PLAYER`                      | Search by namespace                            |
+| `fx routing bucket`              | Search within descriptions                     |
+| `fx 0x1647F1CB0304C980`          | Search by hash                                 |
+| `fx refresh`                     | Force an update of the local database          |
 
-| Recherche                     | Résultat                                      |
-|--------------------------------|------------------------------------------------|
-| `fx get entity coords`         | Recherche par nom de native                    |
-| `fx PLAYER`                    | Recherche par namespace                        |
-| `fx routing bucket`            | Recherche dans les descriptions                |
-| `fx 0x1647F1CB0304C980`        | Recherche par hash                             |
-| `fx refresh`                   | Force la mise à jour de la base locale         |
+- **Enter** on a result → opens the native's official documentation
+  page in your browser.
+- **Context menu** (right-click or `Shift+Enter` depending on your
+  config) → copy the name, the hash, a sample Lua call, or open the
+  docs.
 
-- **Entrée** sur un résultat → ouvre la page de documentation officielle
-  du native dans votre navigateur.
-- **Menu contextuel** (clic droit ou `Shift+Entrée` selon votre config) →
-  copier le nom, le hash, un appel Lua type, ou ouvrir la doc.
-
-Vous pouvez changer le mot-clé d'activation (`fx`) dans Flow Launcher :
+You can change the activation keyword (`fx`) in Flow Launcher:
 **Settings → Plugins → FiveM Natives → Action Keyword**.
 
-## Personnalisation
-
-- `CACHE_MAX_AGE_SECONDS` (dans `main.py`) : durée avant rafraîchissement
-  automatique du cache (7 jours par défaut).
-- `MAX_RESULTS` : nombre maximum de résultats affichés (40 par défaut).
+## Customization
+- `CACHE_MAX_AGE_SECONDS` (in `main.py`): duration before the local
+  cache automatically refreshes (7 days by default).
+- `MAX_RESULTS`: maximum number of results displayed (40 by default).
