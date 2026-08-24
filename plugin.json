@@ -1,9 +1,9 @@
 {
   "ID": "9ebc8791-52d6-4c00-ad07-f9005c58427a",
   "ActionKeyword": "fx",
-  "Name": "FiveM Natives",
+  "Name": "FXNatives",
   "Description": "Recherchez les natives FiveM/GTA V (nom, hash, namespace) avec leurs paramètres, valeur de retour et description issus de docs.fivem.net",
-  "Author": "Claude",
+  "Author": "JusteKal",
   "Version": "1.0.0",
   "Language": "python",
   "Website": "https://docs.fivem.net/natives/",
